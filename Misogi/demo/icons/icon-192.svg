@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="38" fill="#585A75"/>
+  <g transform="translate(96, 105)" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Mountain -->
+    <polygon points="0,-50 -52,30 52,30" fill="none"/>
+    <!-- Snow cap -->
+    <polyline points="-15,-25 0,-50 15,-25"/>
+    <!-- Checkmark -->
+    <polyline points="-12,8 -4,16 14,-4" stroke-width="6"/>
+  </g>
+  <text x="96" y="165" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="-apple-system, sans-serif" font-size="16" font-weight="600">MISOGI</text>
+</svg>

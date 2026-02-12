@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Misogi">
+<meta name="theme-color" content="#F2F2F7">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.svg">
+<title>Misogi</title>
+<style>
+/* ============ RESET & BASE ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F2F2F7;
+  --card: #FFFFFF;
+  --text: #1C1C1E;
+  --text2: #8E8E93;
+  --text3: #C7C7CC;
+  --accent: #585A75;
+  --green: #34C759;
+  --green-bg: rgba(52,199,89,0.1);
+  --orange: #FF9500;
+  --orange-bg: rgba(255,149,0,0.1);
+  --red: #FF3B30;
+  --divider: rgba(60,60,67,0.1);
+  --tab-bar: rgba(249,249,249,0.94);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card: #1C1C1E;
+    --text: #FFFFFF;
+    --text2: #8E8E93;
+    --text3: #48484A;
+    --divider: rgba(84,84,88,0.35);
+    --tab-bar: rgba(30,30,30,0.94);
+  }
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+/* ============ APP SHELL ============ */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ============ NAV BAR ============ */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px 8px;
+  position: relative;
+  min-height: 52px;
+  flex-shrink: 0;
+}
+
+.nav-bar h1 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.nav-bar .nav-title-large {
+  font-size: 34px;
+  font-weight: 700;
+  text-align: left;
+  width: 100%;
+  padding: 4px 0 8px;
+}
+
+.nav-bar-btn {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+
+/* ============ SCROLL AREA ============ */
+.scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 16px 16px;
+}
+
+/* ============ TAB BAR ============ */
+.tab-bar {
+  display: flex;
+  background: var(--tab-bar);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 0.5px solid var(--divider);
+  padding: 6px 0 calc(6px + var(--safe-bottom));
+  flex-shrink: 0;
+}
+
+.tab-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+  color: var(--text2);
+  transition: color 0.15s;
+}
+
+.tab-btn.active { color: var(--accent); }
+
+.tab-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.tab-btn span {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* ============ VIEWS (show/hide) ============ */
+.view { display: none; flex-direction: column; height: 100%; }
+.view.active { display: flex; }
+
+/* ============ TODAY VIEW ============ */
+.header-section {
+  text-align: center;
+  padding: 12px 0 8px;
+}
+
+.header-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 6px;
+}
+
+.header-title {
+  font-size: 34px;
+  font-weight: 700;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* ============ EMPTY STATE ============ */
+.empty-state {
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--card);
+  border-radius: 20px;
+  margin-top: 24px;
+}
+
+.empty-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+  opacity: 0.25;
+}
+
+.empty-state h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+  transition: opacity 0.15s;
+}
+
+.btn-primary:active { opacity: 0.8; }
+
+/* ============ GOAL CARD ============ */
+.goal-card {
+  background: var(--card);
+  border-radius: 20px;
+  margin-top: 24px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+  border: 2px solid transparent;
+}
+
+.goal-card.completed {
+  border-color: rgba(52,199,89,0.3);
+}
+
+.goal-card-body {
+  padding: 24px;
+  text-align: center;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+
+.status-badge.in-progress {
+  color: var(--orange);
+  background: var(--orange-bg);
+}
+
+.status-badge.done {
+  color: var(--green);
+  background: var(--green-bg);
+}
+
+.goal-card-title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.goal-card-notes {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+.goal-card-actions {
+  display: flex;
+  border-top: 0.5px solid var(--divider);
+}
+
+.goal-action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.goal-action-btn:active { opacity: 0.6; }
+
+.goal-action-btn.complete-btn { color: var(--green); }
+.goal-action-btn.complete-btn.undo { color: var(--text2); }
+.goal-action-btn.delete-btn { color: var(--red); opacity: 0.8; }
+
+.action-divider {
+  width: 0.5px;
+  background: var(--divider);
+  margin: 10px 0;
+}
+
+/* ============ STATS ============ */
+.stats-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.stat-card {
+  flex: 1;
+  text-align: center;
+  padding: 16px 8px;
+  background: var(--card);
+  border-radius: 16px;
+}
+
+.stat-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text2);
+}
+
+/* ============ HISTORY VIEW ============ */
+.history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  flex: 1;
+}
+
+.history-empty-icon {
+  font-size: 48px;
+  opacity: 0.25;
+  margin-bottom: 16px;
+}
+
+.history-empty h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.history-empty p {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+.history-section-header {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 20px 0 8px;
+}
+
+.history-list {
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.history-row + .history-row {
+  border-top: 0.5px solid var(--divider);
+}
+
+.history-check {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.history-check.done { color: var(--green); }
+.history-check.missed { color: var(--text3); }
+
+.history-text h4 {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.history-text h4.struck {
+  text-decoration: line-through;
+  text-decoration-color: var(--text2);
+}
+
+.history-text p {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 2px;
+}
+
+/* ============ SHEET (MODAL) ============ */
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.sheet-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg);
+  border-radius: 20px 20px 0 0;
+  z-index: 101;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--safe-bottom);
+}
+
+.sheet.open {
+  transform: translateY(0);
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  flex-shrink: 0;
+}
+
+.sheet-header h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.sheet-cancel {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px 20px;
+}
+
+.form-section {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+
+.form-input {
+  width: 100%;
+  background: var(--card);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  font-family: inherit;
+  resize: none;
+  outline: none;
+}
+
+.form-input::placeholder { color: var(--text3); font-weight: 400; }
+.form-input:focus { box-shadow: 0 0 0 2px var(--accent); }
+
+textarea.form-input {
+  min-height: 88px;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 6px;
+  padding-left: 4px;
+}
+
+.btn-set-goal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-set-goal:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.btn-set-goal:not(:disabled):active { opacity: 0.8; }
+
+/* ============ CONFIRM DIALOG ============ */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 8px calc(8px + var(--safe-bottom));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.confirm-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.confirm-sheet {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform: translateY(20px);
+  transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.confirm-overlay.open .confirm-sheet {
+  transform: translateY(0);
+}
+
+.confirm-box {
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.confirm-title {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 16px 16px 4px;
+  color: var(--text2);
+}
+
+.confirm-msg {
+  font-size: 13px;
+  color: var(--text2);
+  padding: 4px 16px 16px;
+  line-height: 1.4;
+}
+
+.confirm-action {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-top: 0.5px solid var(--divider);
+  background: none;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--red);
+  cursor: pointer;
+}
+
+.confirm-action:active { background: var(--divider); }
+
+.confirm-cancel-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: var(--card);
+  border: none;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.confirm-cancel-btn:active { opacity: 0.8; }
+
+/* ============ ANIMATIONS ============ */
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.pop { animation: pop 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ===== TODAY VIEW ===== -->
+  <div id="view-today" class="view active">
+    <div class="nav-bar">
+      <h1 class="nav-title-large">Misogi</h1>
+      <button id="edit-btn" class="nav-bar-btn" style="display:none" onclick="openSheet(true)">✏️</button>
+    </div>
+    <div class="scroll-area">
+      <div class="header-section">
+        <div class="header-date" id="today-date"></div>
+        <div class="header-title">One Goal</div>
+      </div>
+
+      <div id="today-content"></div>
+
+      <div class="stats-row" id="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-label">Streak</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="stat-completed">0</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HISTORY VIEW ===== -->
+  <div id="view-history" class="view">
+    <div class="nav-bar">
+      <h1 class="nav-title-large">History</h1>
+    </div>
+    <div class="scroll-area" id="history-content"></div>
+  </div>
+
+  <!-- ===== TAB BAR ===== -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="today" onclick="switchTab('today')">
+      <svg viewBox="0 0 24 24"><path d="M12 2a5.5 5.5 0 00-3.5 9.7V20a1 1 0 001 1h5a1 1 0 001-1v-8.3A5.5 5.5 0 0012 2zm1.5 17h-3v-6.3l-.6-.3a3.5 3.5 0 116.2 0l-.6.3V19z"/></svg>
+      <span>Today</span>
+    </button>
+    <button class="tab-btn" data-tab="history" onclick="switchTab('history')">
+      <svg viewBox="0 0 24 24"><path d="M19 4h-1V3a1 1 0 00-2 0v1H8V3a1 1 0 00-2 0v1H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5zm3 4h2v2H8v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H8v-2zm4 0h2v2h-2v-2z"/></svg>
+      <span>History</span>
+    </button>
+  </div>
+</div>
+
+<!-- ===== SET GOAL SHEET ===== -->
+<div class="sheet-overlay" id="sheet-overlay" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-header">
+    <button class="sheet-cancel" onclick="closeSheet()">Cancel</button>
+    <h2 id="sheet-title">Set Today's Goal</h2>
+    <div style="width:52px"></div>
+  </div>
+  <div class="sheet-body">
+    <div class="form-section">
+      <div class="form-label">Goal</div>
+      <input type="text" id="goal-input" class="form-input" placeholder="What's your one goal today?" maxlength="200" oninput="validateForm()">
+      <div class="form-hint">Choose something meaningful and challenging.</div>
+    </div>
+    <div class="form-section">
+      <div class="form-label">Notes</div>
+      <textarea id="notes-input" class="form-input" placeholder="Add any notes or context..." maxlength="500"></textarea>
+      <div class="form-hint">Optional. Break it down or add motivation.</div>
+    </div>
+    <button id="save-btn" class="btn-set-goal" disabled onclick="saveGoal()">
+      🏔️ Set Goal
+    </button>
+  </div>
+</div>
+
+<!-- ===== CONFIRM DIALOG ===== -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-sheet">
+    <div class="confirm-box">
+      <div class="confirm-title">Remove today's goal?</div>
+      <div class="confirm-msg">This will remove your goal for today. You can set a new one afterward.</div>
+      <button class="confirm-action" onclick="confirmDelete()">Remove</button>
+    </div>
+    <button class="confirm-cancel-btn" onclick="closeConfirm()">Cancel</button>
+  </div>
+</div>
+
+<script>
+// ============ DATA LAYER ============
+const STORAGE_KEY = 'misogi_goals';
+
+function loadGoals() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch { return []; }
+}
+
+function saveGoals(goals) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(goals));
+}
+
+function startOfDay(date) {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+function getTodayGoal() {
+  const today = startOfDay(new Date()).getTime();
+  return loadGoals().find(g => new Date(g.date).getTime() === today) || null;
+}
+
+function getPastGoals() {
+  const today = startOfDay(new Date()).getTime();
+  return loadGoals()
+    .filter(g => new Date(g.date).getTime() < today)
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
+function setTodayGoal(title, notes) {
+  const goals = loadGoals();
+  const today = startOfDay(new Date()).getTime();
+  const idx = goals.findIndex(g => new Date(g.date).getTime() === today);
+  if (idx >= 0) {
+    goals[idx].title = title;
+    goals[idx].notes = notes;
+  } else {
+    goals.push({
+      id: crypto.randomUUID(),
+      title,
+      notes,
+      date: startOfDay(new Date()).toISOString(),
+      isCompleted: false,
+      completedAt: null,
+      createdAt: new Date().toISOString()
+    });
+  }
+  saveGoals(goals);
+}
+
+function toggleCompletion() {
+  const goals = loadGoals();
+  const today = startOfDay(new Date()).getTime();
+  const goal = goals.find(g => new Date(g.date).getTime() === today);
+  if (!goal) return;
+  goal.isCompleted = !goal.isCompleted;
+  goal.completedAt = goal.isCompleted ? new Date().toISOString() : null;
+  saveGoals(goals);
+}
+
+function deleteTodayGoal() {
+  const goals = loadGoals();
+  const today = startOfDay(new Date()).getTime();
+  const filtered = goals.filter(g => new Date(g.date).getTime() !== today);
+  saveGoals(filtered);
+}
+
+// ============ STATS ============
+function getStats() {
+  const todayGoal = getTodayGoal();
+  const past = getPastGoals();
+  const all = todayGoal ? [todayGoal, ...past] : past;
+
+  const totalGoals = all.length;
+  const totalCompleted = all.filter(g => g.isCompleted).length;
+
+  // Streak
+  let streak = 0;
+  const cal = new Date();
+  if (todayGoal && todayGoal.isCompleted) {
+    streak = 1;
+    cal.setDate(cal.getDate() - 1);
+  } else {
+    cal.setDate(cal.getDate() - 1);
+  }
+
+  for (const goal of past) {
+    const goalDay = startOfDay(new Date(goal.date)).getTime();
+    const checkDay = startOfDay(cal).getTime();
+    if (goalDay === checkDay && goal.isCompleted) {
+      streak++;
+      cal.setDate(cal.getDate() - 1);
+    } else if (goalDay === checkDay) {
+      break;
+    } else if (goalDay < checkDay) {
+      break;
+    }
+  }
+
+  return { streak, totalCompleted, totalGoals };
+}
+
+// ============ RENDERING ============
+function render() {
+  renderToday();
+  renderHistory();
+  renderStats();
+}
+
+function renderToday() {
+  const goal = getTodayGoal();
+  const container = document.getElementById('today-content');
+  const editBtn = document.getElementById('edit-btn');
+
+  // Date
+  const now = new Date();
+  const opts = { weekday: 'long', month: 'long', day: 'numeric' };
+  document.getElementById('today-date').textContent = now.toLocaleDateString('en-US', opts);
+
+  if (!goal) {
+    editBtn.style.display = 'none';
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🏔️</div>
+        <h3>No goal set for today</h3>
+        <p>Misogi is the practice of choosing one<br>hard thing each day and completing it.</p>
+        <button class="btn-primary" onclick="openSheet(false)">➕ Set Today's Goal</button>
+      </div>`;
+  } else {
+    editBtn.style.display = 'block';
+    const completedClass = goal.isCompleted ? 'completed' : '';
+    const statusClass = goal.isCompleted ? 'done' : 'in-progress';
+    const statusIcon = goal.isCompleted ? '✓' : '◌';
+    const statusText = goal.isCompleted ? 'Completed' : 'In Progress';
+    const undoClass = goal.isCompleted ? 'undo' : '';
+    const actionIcon = goal.isCompleted ? '↩' : '✓';
+    const actionText = goal.isCompleted ? 'Undo' : 'Complete';
+    const notesHtml = goal.notes ? `<p class="goal-card-notes">${escapeHtml(goal.notes)}</p>` : '';
+
+    container.innerHTML = `
+      <div class="goal-card ${completedClass}">
+        <div class="goal-card-body">
+          <div class="status-badge ${statusClass}">${statusIcon} ${statusText}</div>
+          <h2 class="goal-card-title">${escapeHtml(goal.title)}</h2>
+          ${notesHtml}
+        </div>
+        <div class="goal-card-actions">
+          <button class="goal-action-btn complete-btn ${undoClass}" onclick="handleToggle(this)">
+            <span class="action-check">${actionIcon}</span> ${actionText}
+          </button>
+          <div class="action-divider"></div>
+          <button class="goal-action-btn delete-btn" onclick="openConfirm()">🗑 Remove</button>
+        </div>
+      </div>`;
+  }
+}
+
+function renderStats() {
+  const { streak, totalCompleted, totalGoals } = getStats();
+  document.getElementById('stat-streak').textContent = streak;
+  document.getElementById('stat-completed').textContent = totalCompleted;
+  document.getElementById('stat-total').textContent = totalGoals;
+}
+
+function renderHistory() {
+  const past = getPastGoals();
+  const container = document.getElementById('history-content');
+
+  if (past.length === 0) {
+    container.innerHTML = `
+      <div class="history-empty">
+        <div class="history-empty-icon">📅</div>
+        <h3>No past goals yet</h3>
+        <p>Your completed goals will appear here.<br>Start by setting today's goal.</p>
+      </div>`;
+    return;
+  }
+
+  // Group by month
+  const groups = {};
+  for (const goal of past) {
+    const d = new Date(goal.date);
+    const key = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(goal);
+  }
+
+  let html = '';
+  for (const [month, goals] of Object.entries(groups)) {
+    html += `<div class="history-section-header">${month}</div><div class="history-list">`;
+    for (const goal of goals) {
+      const checkClass = goal.isCompleted ? 'done' : 'missed';
+      const checkIcon = goal.isCompleted ? '✓' : '○';
+      const titleClass = goal.isCompleted ? 'struck' : '';
+      const d = new Date(goal.date);
+      const dayStr = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+      html += `
+        <div class="history-row">
+          <div class="history-check ${checkClass}">${checkIcon}</div>
+          <div class="history-text">
+            <h4 class="${titleClass}">${escapeHtml(goal.title)}</h4>
+            <p>${dayStr}</p>
+          </div>
+        </div>`;
+    }
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+
+// ============ INTERACTIONS ============
+function switchTab(tab) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`view-${tab}`).classList.add('active');
+  document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+  if (tab === 'history') renderHistory();
+}
+
+function openSheet(editing) {
+  const goal = getTodayGoal();
+  document.getElementById('sheet-title').textContent = editing && goal ? 'Edit Goal' : "Set Today's Goal";
+  document.getElementById('goal-input').value = editing && goal ? goal.title : '';
+  document.getElementById('notes-input').value = editing && goal ? goal.notes : '';
+  document.getElementById('save-btn').innerHTML = editing && goal ? '🔄 Update Goal' : '🏔️ Set Goal';
+  validateForm();
+  document.getElementById('sheet-overlay').classList.add('open');
+  document.getElementById('sheet').classList.add('open');
+  setTimeout(() => document.getElementById('goal-input').focus(), 350);
+}
+
+function closeSheet() {
+  document.getElementById('sheet-overlay').classList.remove('open');
+  document.getElementById('sheet').classList.remove('open');
+}
+
+function validateForm() {
+  const val = document.getElementById('goal-input').value.trim();
+  document.getElementById('save-btn').disabled = val.length === 0;
+}
+
+function saveGoal() {
+  const title = document.getElementById('goal-input').value.trim();
+  const notes = document.getElementById('notes-input').value.trim();
+  if (!title) return;
+  setTodayGoal(title, notes);
+  closeSheet();
+  render();
+}
+
+function handleToggle(btn) {
+  const check = btn.querySelector('.action-check');
+  if (check) check.classList.add('pop');
+  toggleCompletion();
+  render();
+}
+
+function openConfirm() {
+  document.getElementById('confirm-overlay').classList.add('open');
+}
+
+function closeConfirm() {
+  document.getElementById('confirm-overlay').classList.remove('open');
+}
+
+function confirmDelete() {
+  deleteTodayGoal();
+  closeConfirm();
+  render();
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// ============ INIT ============
+render();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
+</script>
+</body>
+</html>
