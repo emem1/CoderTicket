@@ -1,0 +1,154 @@
+.notes-container {
+  padding-top: 80px;
+  padding-bottom: 40px;
+}
+
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.notes-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #888;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.note-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.note-card-title {
+  margin-bottom: 10px;
+  word-wrap: break-word;
+}
+
+.note-card-text {
+  color: #555;
+  flex-grow: 1;
+  word-wrap: break-word;
+}
+
+.note-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.note-card-actions {
+  .btn {
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+}
+
+// Show page
+.note-show {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 30px;
+  min-height: 300px;
+}
+
+.note-show-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  h1 {
+    margin: 0;
+    word-wrap: break-word;
+    flex: 1;
+    margin-right: 15px;
+  }
+}
+
+.note-show-actions {
+  white-space: nowrap;
+}
+
+.note-show-meta {
+  margin-top: 10px;
+}
+
+.note-show-body {
+  font-size: 16px;
+  line-height: 1.7;
+  word-wrap: break-word;
+}
+
+.note-show-back {
+  margin-top: 20px;
+
+  a {
+    color: #888;
+    &:hover {
+      color: #333;
+    }
+  }
+}
+
+// Form
+.note-body-input {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.note-color-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.note-color-option {
+  cursor: pointer;
+  margin: 0;
+}
+
+.note-color-radio {
+  display: none;
+
+  &:checked + .note-color-swatch {
+    border-color: #333;
+    transform: scale(1.15);
+  }
+}
+
+.note-color-swatch {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid #ccc;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: #999;
+  }
+}

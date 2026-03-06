@@ -1,0 +1,37 @@
+<%= simple_form_for(note) do |f| %>
+  <% if note.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(note.errors.count, 'error') %> prevented this note from being saved:</h4>
+      <ul>
+        <% note.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.input :title, input_html: { class: 'form-control', placeholder: 'Note title...' } %>
+  </div>
+
+  <div class="form-group">
+    <%= f.input :body, as: :text, input_html: { class: 'form-control note-body-input', rows: 12, placeholder: 'Write your note here...' } %>
+  </div>
+
+  <div class="form-group">
+    <label>Color</label>
+    <div class="note-color-picker">
+      <% Note::COLORS.each do |hex, name| %>
+        <label class="note-color-option">
+          <%= f.radio_button :color, hex, class: 'note-color-radio' %>
+          <span class="note-color-swatch" style="background-color: <%= hex %>;" title="<%= name %>"></span>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= f.submit class: 'btn btn-danger' %>
+    <%= link_to 'Cancel', notes_path, class: 'btn btn-secondary' %>
+  </div>
+<% end %>

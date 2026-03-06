@@ -1,0 +1,50 @@
+<div class="container notes-container">
+  <div class="notes-header">
+    <h1><%= fa_icon 'sticky-note' %> My Notes</h1>
+    <%= link_to new_note_path, class: 'btn btn-danger' do %>
+      <%= fa_icon 'plus' %> New Note
+    <% end %>
+  </div>
+
+  <% if notice %>
+    <div class="alert alert-success alert-dismissible fade in" role="alert">
+      <%= notice %>
+    </div>
+  <% end %>
+
+  <% if @notes.empty? %>
+    <div class="notes-empty">
+      <p><%= fa_icon 'file-text-o', class: 'fa-3x' %></p>
+      <h3>No notes yet</h3>
+      <p>Create your first note to get started!</p>
+      <%= link_to new_note_path, class: 'btn btn-danger' do %>
+        <%= fa_icon 'plus' %> Create Note
+      <% end %>
+    </div>
+  <% else %>
+    <div class="notes-grid">
+      <% @notes.each do |note| %>
+        <div class="note-card" style="background-color: <%= note.color %>;">
+          <div class="note-card-body">
+            <h4 class="note-card-title"><%= note.title %></h4>
+            <p class="note-card-text"><%= truncate(note.body, length: 150) %></p>
+          </div>
+          <div class="note-card-footer">
+            <small class="text-muted"><%= time_ago_in_words(note.updated_at) %> ago</small>
+            <div class="note-card-actions">
+              <%= link_to note_path(note), class: 'btn btn-sm btn-secondary' do %>
+                <%= fa_icon 'eye' %>
+              <% end %>
+              <%= link_to edit_note_path(note), class: 'btn btn-sm btn-secondary' do %>
+                <%= fa_icon 'pencil' %>
+              <% end %>
+              <%= link_to note_path(note), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-sm btn-secondary' do %>
+                <%= fa_icon 'trash' %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
