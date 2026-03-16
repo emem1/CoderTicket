@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "skills": {
+    "vercel-composition-patterns": {
+      "source": "OpenWhispr/openwhispr",
+      "sourceType": "github",
+      "computedHash": "62e8629c8c86348252bf73d6590e7bf54e8cd20d87e2f812109d5519dccd6dc1"
+    },
+    "vercel-react-best-practices": {
+      "source": "OpenWhispr/openwhispr",
+      "sourceType": "github",
+      "computedHash": "c2132495f91c8fd53a6f8957203b3dfc083adfa66585746349f747150b686f6a"
+    },
+    "vercel-react-native-skills": {
+      "source": "OpenWhispr/openwhispr",
+      "sourceType": "github",
+      "computedHash": "3d222695e893d8cfd40ab4b370c84dff089063fe5d2fabc3747443af873bee8b"
+    },
+    "web-design-guidelines": {
+      "source": "OpenWhispr/openwhispr",
+      "sourceType": "github",
+      "computedHash": "a6a44d5498f7e8f68289902f3dedfc6f38ae0cee1e96527c80724cf27f727c2a"
+    }
+  }
+}
